@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สมคิดพันธุ์ไม้ & ฟาร์ม</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Kanit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gd:#1a3a2a;--gm:#2d6a4f;--gl:#52b788;--gp:#95d5b2;
+  --earth:#a07850;--gold:#f4c430;--warm:#f4f0e6;--card:#fffef7;
+  --td:#1a2a1e;--tm:#3d5a47;--red:#c1440e;--blue:#1e6f8c;--pu:#7b5ea7;
+  --sh:0 3px 16px rgba(26,58,42,0.11);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Sarabun',sans-serif;background:var(--warm);color:var(--td);min-height:100vh;}
+
+/* HEADER */
+header{background:linear-gradient(135deg,var(--gd) 0%,var(--gm) 55%,var(--gl) 100%);color:#fff;padding:18px 24px;position:relative;overflow:hidden;}
+header::before{content:'';position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2.5l5 3.5-5 3.5zm0-7V11H0V9h20V6.5l5 3.5-5 3.5z'/%3E%3C/g%3E%3C/svg%3E");}
+.hi{display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;}
+.lw{flex-shrink:0;background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.28);border-radius:14px;padding:8px 14px;display:flex;align-items:center;gap:10px;}
+.lsvg{width:56px;height:56px;flex-shrink:0;}
+.ln{font-family:'Kanit',sans-serif;font-size:1.05rem;font-weight:700;color:#fff;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,.3);}
+.ls{font-size:.65rem;color:var(--gold);font-weight:600;letter-spacing:1.5px;margin-top:2px;}
+.ht{flex:1;min-width:180px;}
+.ht h1{font-family:'Kanit',sans-serif;font-size:1.5rem;font-weight:700;}
+.ht p{opacity:.85;margin-top:2px;font-size:.88rem;}
+.hm{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+.badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:2px 10px;font-size:.74rem;}
+
+/* NAV */
+nav{background:var(--gd);display:flex;overflow-x:auto;position:sticky;top:0;z-index:200;scrollbar-width:none;}
+nav::-webkit-scrollbar{display:none;}
+nav button{background:none;border:none;color:rgba(255,255,255,.68);padding:12px 16px;font-family:'Sarabun',sans-serif;font-size:.85rem;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .18s;}
+nav button:hover{color:#fff;background:rgba(255,255,255,.07);}
+nav button.active{color:var(--gold);border-bottom-color:var(--gold);font-weight:600;}
+
+/* MAIN */
+main{max-width:1240px;margin:0 auto;padding:22px 16px 70px;}
+.tab{display:none;}.tab.active{display:block;animation:fi .28s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.card{background:var(--card);border-radius:13px;padding:20px;box-shadow:var(--sh);margin-bottom:16px;border:1px solid rgba(82,183,136,.13);}
+.card h2{font-family:'Kanit',sans-serif;font-size:1.05rem;color:var(--gd);margin-bottom:13px;padding-bottom:8px;border-bottom:2px solid var(--gp);display:flex;align-items:center;gap:6px;}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;}
+.g5{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;}
+
+/* STAT BOXES */
+.sb{border-radius:11px;padding:14px 16px;text-align:center;color:#fff;}
+.sb.gr{background:linear-gradient(135deg,var(--gm),var(--gd));}
+.sb.go{background:linear-gradient(135deg,#c8960c,#7a5700);}
+.sb.ea{background:linear-gradient(135deg,var(--earth),#6b3a1f);}
+.sb.bl{background:linear-gradient(135deg,var(--blue),#0d3d52);}
+.sb.re{background:linear-gradient(135deg,var(--red),#7a1e00);}
+.sb.pu{background:linear-gradient(135deg,var(--pu),#3d1a60);}
+.sb .v{font-size:1.6rem;font-weight:700;font-family:'Kanit',sans-serif;}
+.sb .l{font-size:.73rem;opacity:.88;margin-top:1px;}
+
+/* SECTION TITLE */
+.st{font-family:'Kanit',sans-serif;font-size:1.35rem;color:var(--gd);margin-bottom:16px;padding-bottom:6px;border-bottom:3px solid var(--gp);display:flex;align-items:center;gap:8px;}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-size:.85rem;}
+thead th{background:var(--gd);color:#fff;padding:8px 10px;text-align:left;font-weight:600;}
+tbody tr:nth-child(even){background:#f5faf5;}
+tbody td{padding:7px 10px;border-bottom:1px solid #e8efe8;}
+tbody tr:hover{background:#edf7ed;}
+.tr{text-align:right;}.tc{text-align:center;}
+.pos{color:#1a7a3a;font-weight:600;}.neg{color:var(--red);font-weight:600;}
+.sub-total{font-weight:700;background:#f0faf4 !important;}
+.sub-total td{border-top:2px solid var(--gp);}
+
+/* FORMS */
+.fg{margin-bottom:11px;}
+.fg label{display:block;font-size:.82rem;font-weight:600;margin-bottom:3px;color:var(--tm);}
+.fg input,.fg select,.fg textarea{width:100%;padding:8px 10px;border:1.5px solid #d0e8d4;border-radius:7px;font-family:'Sarabun',sans-serif;font-size:.9rem;background:#fff;transition:border-color .18s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--gl);box-shadow:0 0 0 3px rgba(82,183,136,.13);}
+.btn{padding:8px 18px;border-radius:8px;border:none;cursor:pointer;font-family:'Sarabun',sans-serif;font-size:.88rem;font-weight:600;transition:all .18s;}
+.bp{background:var(--gm);color:#fff;}.bp:hover{background:var(--gd);transform:translateY(-1px);}
+.bd{background:var(--red);color:#fff;}
+.bs{background:#e8efe8;color:var(--td);}
+.bb{background:var(--blue);color:#fff;}
+.bpu{background:var(--pu);color:#fff;}
+.frow{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;}
+.g2f{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.g3f{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;background:rgba(26,42,30,.62);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;}
+.mo.open{display:flex;}
+.md{background:var(--card);border-radius:15px;padding:24px;width:94%;max-width:580px;max-height:88vh;overflow-y:auto;box-shadow:0 16px 56px rgba(0,0,0,.32);animation:mi .22s ease;}
+@keyframes mi{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.md h3{font-family:'Kanit',sans-serif;font-size:1.05rem;margin-bottom:13px;color:var(--gd);}
+.mc{float:right;background:none;border:none;font-size:1.3rem;cursor:pointer;color:#aaa;}
+
+/* TAGS */
+.tag{display:inline-block;padding:1px 8px;border-radius:11px;font-size:.7rem;font-weight:600;margin:1px;}
+.tg{background:#d4edda;color:#1a5c2e;}.to{background:#fde8d4;color:#7a3010;}
+.tb{background:#d4e8f0;color:#0d3d52;}.tp{background:#e8d4f0;color:#4a1a70;}
+.ty{background:#fff3cd;color:#7a5700;}.tr2{background:#fde8e8;color:#7a1e00;}
+.tc2{background:#d0f0e0;color:#0a4a28;}
+
+/* CALENDAR */
+.mnav{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.mnav select,.mnav button{padding:6px 13px;border-radius:7px;border:1.5px solid var(--gl);font-family:'Sarabun',sans-serif;font-size:.87rem;cursor:pointer;background:#fff;color:var(--td);}
+.mnav button{background:var(--gm);color:#fff;border-color:transparent;}
+.mnav button.bgen{background:var(--pu);}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:8px;}
+.ch{text-align:center;padding:6px 2px;font-weight:600;font-size:.72rem;background:var(--gd);color:#fff;border-radius:5px;}
+.cd{min-height:82px;background:#fff;border-radius:7px;padding:4px;border:1px solid #e8efe8;font-size:.68rem;cursor:pointer;transition:box-shadow .14s,transform .14s;overflow:hidden;}
+.cd:hover{box-shadow:0 2px 9px rgba(45,106,79,.2);transform:translateY(-1px);}
+.cd.empty{background:transparent;border-color:transparent;cursor:default;pointer-events:none;}
+.cd .dn{font-weight:700;color:var(--td);font-size:.78rem;}
+.cd.today{border:2px solid var(--gold);background:#fffde8;}
+.chip{font-size:.58rem;padding:1px 3px;border-radius:3px;margin:1px 0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;}
+.c-plant{background:#2d6a4f;}.c-harvest{background:#e07b39;}.c-sell{background:#1e6f8c;}
+.c-water{background:#0891b2;}.c-fertilize{background:#7c3aed;}.c-feed{background:#b45309;}
+.c-medicine{background:#dc2626;}.c-finance{background:#c1440e;}
+.ev-leg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.evl{display:flex;align-items:center;gap:4px;font-size:.75rem;}
+.edot{display:inline-block;width:7px;height:7px;border-radius:50%;}
+
+/* CASHFLOW */
+.cf-bar-wrap{height:130px;display:flex;align-items:flex-end;gap:2px;margin-bottom:4px;}
+.cf-month{flex:1;display:flex;align-items:flex-end;gap:1px;}
+.cf-inc{background:var(--gl);border-radius:3px 3px 0 0;}
+.cf-exp{background:#e07b39;border-radius:3px 3px 0 0;}
+.cf-labels{display:flex;gap:2px;}
+.cf-label{flex:1;text-align:center;font-size:.56rem;color:#888;}
+.cf-legend{display:flex;gap:12px;margin-top:6px;font-size:.74rem;}
+.cf-dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;}
+
+/* SETTINGS PRODUCT */
+.prod-settings{background:linear-gradient(135deg,#f8fff8,#f0faf4);border:1.5px solid var(--gp);border-radius:12px;padding:16px;margin-bottom:14px;}
+.prod-settings h4{font-family:'Kanit',sans-serif;font-size:.95rem;color:var(--gd);margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.prod-calc{background:#fff;border-radius:8px;padding:11px 13px;margin-top:10px;font-size:.82rem;border:1px solid #d0e8d4;}
+.prod-calc .cr{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed #d0e8d4;}
+.prod-calc .cr:last-child{border:none;font-weight:700;color:var(--gm);}
+
+/* TIMELINE */
+.tline{position:relative;padding-left:20px;}
+.tline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--gp);}
+.tli{position:relative;margin-bottom:12px;}
+.tldot{position:absolute;left:-17px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--gl);border:2px solid #fff;box-shadow:0 0 0 2px var(--gl);}
+.tlc{background:#fff;border-radius:9px;padding:10px 12px;box-shadow:0 2px 6px rgba(0,0,0,.07);}
+.tld{font-size:.72rem;color:var(--gm);font-weight:600;}
+.tlt{font-weight:600;margin:2px 0;font-size:.9rem;}
+.tlde{font-size:.8rem;color:#666;}
+
+/* CBAR */
+.cbar{height:7px;border-radius:3px;background:#e8efe8;margin-top:3px;overflow:hidden;}
+.cfill{height:100%;border-radius:3px;background:var(--gl);transition:width .45s;}
+.prow{margin-bottom:8px;}
+.plbl{display:flex;justify-content:space-between;font-size:.77rem;}
+
+/* WORKER RECORD */
+.worker-card{background:#fff;border-radius:10px;padding:14px;border:1.5px solid #e0ede0;margin-bottom:10px;}
+.worker-card h4{font-family:'Kanit',sans-serif;font-size:.92rem;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;}
+.task-check{display:flex;align-items:flex-start;gap:7px;padding:5px 0;border-bottom:1px dashed #eee;font-size:.85rem;}
+.task-check:last-child{border:none;}
+.task-check input[type=checkbox]{margin-top:2px;accent-color:var(--gm);}
+.task-check.done span{text-decoration:line-through;color:#aaa;}
+.log-summary{background:#f5faf5;border-radius:8px;padding:10px 12px;margin-bottom:8px;border-left:4px solid var(--gl);}
+.log-date{font-size:.72rem;color:var(--gm);font-weight:600;}
+.log-worker{font-size:.82rem;margin-top:3px;}
+
+/* COST BOX */
+.costbox{background:linear-gradient(135deg,#fff8e8,#fef3d0);border:1px solid #e8c968;border-radius:9px;padding:12px;margin-top:9px;}
+.costbox .cbt{font-family:'Kanit',sans-serif;font-size:.9rem;color:#7a5700;margin-bottom:7px;}
+.cr2{display:flex;justify-content:space-between;font-size:.82rem;padding:3px 0;border-bottom:1px dashed #e8c968;}
+.cr2:last-child{border:none;font-weight:700;color:var(--gm);}
+
+/* FERT TABLE */
+.ftbl th{background:#f0f4f0;color:var(--gd);padding:7px 9px;text-align:left;font-weight:600;border-bottom:2px solid var(--gp);font-size:.8rem;}
+.ftbl td{padding:6px 9px;border-bottom:1px solid #eee;vertical-align:top;font-size:.8rem;}
+.ftbl tr:nth-child(even) td{background:#fafff8;}
+
+/* PROD CYCLE TABLE - generated */
+.cycle-table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:10px;}
+.cycle-table th{background:var(--gm);color:#fff;padding:7px 9px;text-align:left;}
+.cycle-table td{padding:6px 9px;border-bottom:1px solid #e8efe8;}
+.cycle-table tr:nth-child(even) td{background:#f8fdf8;}
+.cycle-table tr.total td{background:#f0faf4;font-weight:700;border-top:2px solid var(--gp);}
+
+/* TOTAL CASHFLOW TABLE */
+.cf-total-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #e0ede0;font-size:.87rem;}
+.cf-total-row:last-child{border:none;font-weight:700;font-size:.95rem;color:var(--gd);}
+.cf-section-head{background:var(--gd);color:#fff;padding:7px 12px;border-radius:6px;font-family:'Kanit',sans-serif;font-size:.85rem;margin:10px 0 5px;}
+
+@media(max-width:600px){
+  .ht h1{font-size:1.2rem;}
+  .cd{min-height:55px;}
+  .chip{display:none;}
+  .g2f{grid-template-columns:1fr;}
+  .g3f{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hi">
+    <div class="lw">
+      <svg class="lsvg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="38" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>
+        <g stroke="#f4c430" stroke-width="1.4" opacity=".7">
+          <line x1="40" y1="4" x2="40" y2="11"/><line x1="40" y1="69" x2="40" y2="76"/>
+          <line x1="4" y1="40" x2="11" y2="40"/><line x1="69" y1="40" x2="76" y2="40"/>
+          <line x1="12" y1="12" x2="17" y2="17"/><line x1="63" y1="63" x2="68" y2="68"/>
+          <line x1="68" y1="12" x2="63" y2="17"/><line x1="17" y1="63" x2="12" y2="68"/>
+        </g>
+        <ellipse cx="40" cy="58" rx="22" ry="6.5" fill="#a07850"/>
+        <rect x="37" y="38" width="6" height="18" rx="3" fill="#7a4e28"/>
+        <polygon points="40,12 54,38 26,38" fill="#2d6a4f"/>
+        <polygon points="40,20 56,42 24,42" fill="#52b788" opacity=".9"/>
+        <polygon points="40,28 58,48 22,48" fill="#74c69d" opacity=".85"/>
+        <circle cx="33" cy="34" r="2.8" fill="#f4c430"/>
+        <circle cx="48" cy="30" r="2.3" fill="#f4c430"/>
+        <circle cx="40" cy="22" r="1.9" fill="#f4c430"/>
+        <g transform="translate(58,46)" fill="#f4c430">
+          <ellipse cx="0" cy="5" rx="4.5" ry="3.8"/>
+          <circle cx="2" cy="1" r="2.3"/>
+          <polygon points="4,0 7,-2 5,2" fill="#e07b39"/>
+          <line x1="-3" y1="9" x2="-3" y2="13" stroke="#e07b39" stroke-width="1.1"/>
+          <line x1="1" y1="9" x2="1" y2="13" stroke="#e07b39" stroke-width="1.1"/>
+        </g>
+        <g transform="translate(14,50)" fill="#52b788" opacity=".9">
+          <ellipse cx="5" cy="0" rx="7" ry="3.8"/>
+          <polygon points="12,0 16,-3 16,3"/>
+          <circle cx="3" cy="-1" r=".9" fill="white"/>
+        </g>
+      </svg>
+      <div>
+        <div class="ln">สมคิดพันธุ์ไม้</div>
+        <div class="ln">& ฟาร์ม</div>
+        <div class="ls">SOMKID NURSERY &amp; FARM</div>
+      </div>
+    </div>
+    <div class="ht">
+      <h1>🌾 แผนการเกษตรครบวงจร</h1>
+      <p id="hdr-sub">กำลังโหลด...</p>
+      <div class="hm">
+        <span class="badge">🫘 ถั่วฝักยาว</span>
+        <span class="badge">🥬 ผักระยะสั้น</span>
+        <span class="badge">🌱 เพาะกล้า</span>
+        <span class="badge">🐓 ไก่บ้าน</span>
+        <span class="badge">🐟 ปลาหมอชุมพร</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="ST('overview',this)">📊 ภาพรวม</button>
+  <button onclick="ST('settings',this)">⚙️ ตั้งค่า</button>
+  <button onclick="ST('calendar',this)">📅 ปฏิทิน</button>
+  <button onclick="ST('finance',this)">💰 การเงิน</button>
+  <button onclick="ST('crops',this)">🌿 แผนปลูก/เลี้ยง</button>
+  <button onclick="ST('record',this)">👷 บันทึกคนงาน</button>
+</nav>
+
+<main>
+
+<!-- ======= OVERVIEW ======= -->
+<div id="tab-overview" class="tab active">
+  <div class="st">📊 ภาพรวมโครงการ</div>
+  <div class="g5" style="margin-bottom:16px;" id="ov-stats"></div>
+  <div class="g2">
+    <div>
+      <div class="card">
+        <h2>📈 สรุปรายได้-ต้นทุน (ทั้งโครงการ)</h2>
+        <div id="ov-summary-table"></div>
+      </div>
+      <div class="card">
+        <h2>💧 กระแสเงินสดสะสม</h2>
+        <div id="ov-cashflow-bars"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>🌿 5 สายการผลิต</h2>
+        <div id="ov-products"></div>
+      </div>
+      <div class="card">
+        <h2>📅 ไทม์ไลน์สำคัญ</h2>
+        <div class="tline" id="ov-timeline"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= SETTINGS ======= -->
+<div id="tab-settings" class="tab">
+  <div class="st">⚙️ ตั้งค่าโครงการ</div>
+
+  <!-- General -->
+  <div class="card">
+    <h2>📅 ข้อมูลทั่วไป</h2>
+    <div class="g3f">
+      <div class="fg"><label>ปีเริ่มต้น (พ.ศ.)</label><input type="number" id="s-yr1" min="2560" max="2590"></div>
+      <div class="fg"><label>ปีสิ้นสุด (พ.ศ.)</label><input type="number" id="s-yr2" min="2560" max="2595"></div>
+      <div class="fg"><label>เดือนเริ่มต้น</label>
+        <select id="s-m1"><option value="0">มกราคม</option><option value="1">กุมภาพันธ์</option><option value="2">มีนาคม</option><option value="3">เมษายน</option><option value="4">พฤษภาคม</option><option value="5">มิถุนายน</option><option value="6">กรกฎาคม</option><option value="7">สิงหาคม</option><option value="8">กันยายน</option><option value="9">ตุลาคม</option><option value="10">พฤศจิกายน</option><option value="11">ธันวาคม</option></select>
+      </div>
+    </div>
+    <div class="g2f">
+      <div class="fg"><label>ทุนเริ่มต้น (บาท)</label><input type="number" id="s-cap" min="0"></div>
+      <div class="fg"><label>ราคาขายเฉลี่ยเพิ่มขึ้นปีที่ 2 (%)</label><input type="number" id="s-grow" min="0" max="50" value="5"></div>
+    </div>
+  </div>
+
+  <!-- Product Settings -->
+  <div class="prod-settings">
+    <h4>🫘 ถั่วฝักยาว</h4>
+    <div class="g3f">
+      <div class="fg"><label>พื้นที่ (ตร.ม.)</label><input type="number" id="sp-bean-area" min="10" step="10" oninput="calcProd('bean')"></div>
+      <div class="fg"><label>รอบ/ปี</label><input type="number" id="sp-bean-cy" min="1" max="12" oninput="calcProd('bean')"></div>
+      <div class="fg"><label>ผลผลิต/รอบ (กก.)</label><input type="number" id="sp-bean-yield" min="1" oninput="calcProd('bean')"></div>
+    </div>
+    <div class="g3f">
+      <div class="fg"><label>ราคาขาย (บ./กก.)</label><input type="number" id="sp-bean-price" min="1" oninput="calcProd('bean')"></div>
+      <div class="fg"><label>ต้นทุน/รอบ (บาท)</label><input type="number" id="sp-bean-cost" min="0" oninput="calcProd('bean')"></div>
+      <div class="fg"><label>สูตรปุ๋ยหลัก</label><input type="text" id="sp-bean-fert" placeholder="15-15-15, 46-0-0"></div>
+    </div>
+    <div class="prod-calc" id="calc-bean"></div>
+  </div>
+
+  <div class="prod-settings">
+    <h4>🥬 ผักระยะสั้น</h4>
+    <div class="g3f">
+      <div class="fg"><label>พื้นที่ (ตร.ม.)</label><input type="number" id="sp-veg-area" min="10" step="10" oninput="calcProd('veg')"></div>
+      <div class="fg"><label>รอบ/ปี</label><input type="number" id="sp-veg-cy" min="1" max="24" oninput="calcProd('veg')"></div>
+      <div class="fg"><label>ผลผลิต/รอบ (กก.)</label><input type="number" id="sp-veg-yield" min="1" oninput="calcProd('veg')"></div>
+    </div>
+    <div class="g3f">
+      <div class="fg"><label>ราคาขาย (บ./กก.)</label><input type="number" id="sp-veg-price" min="1" oninput="calcProd('veg')"></div>
+      <div class="fg"><label>ต้นทุน/รอบ (บาท)</label><input type="number" id="sp-veg-cost" min="0" oninput="calcProd('veg')"></div>
+      <div class="fg"><label>สูตรปุ๋ยหลัก</label><input type="text" id="sp-veg-fert" placeholder="16-20-0, 46-0-0"></div>
+    </div>
+    <div class="prod-calc" id="calc-veg"></div>
+  </div>
+
+  <div class="prod-settings">
+    <h4>🌱 เพาะกล้าผักขายถาด</h4>
+    <div class="g3f">
+      <div class="fg"><label>ถาด/รอบ</label><input type="number" id="sp-seed-trays" min="1" oninput="calcProd('seed')"></div>
+      <div class="fg"><label>รอบ/ปี</label><input type="number" id="sp-seed-cy" min="1" max="24" oninput="calcProd('seed')"></div>
+      <div class="fg"><label>ราคาขาย/ถาด (บาท)</label><input type="number" id="sp-seed-price" min="1" oninput="calcProd('seed')"></div>
+    </div>
+    <div class="g3f">
+      <div class="fg"><label>ต้นทุน/รอบ (บาท)</label><input type="number" id="sp-seed-cost" min="0" oninput="calcProd('seed')"></div>
+      <div class="fg"><label>ชนิดกล้าหลัก</label><input type="text" id="sp-seed-type" placeholder="มะเขือเทศ, พริก"></div>
+    </div>
+    <div class="prod-calc" id="calc-seed"></div>
+  </div>
+
+  <div class="prod-settings" style="background:linear-gradient(135deg,#fff8f0,#fef3e8);">
+    <h4>🐓 ไก่บ้าน</h4>
+    <div class="g3f">
+      <div class="fg"><label>จำนวน/รุ่น (ตัว)</label><input type="number" id="sp-chk-n" min="1" oninput="calcProd('chk')"></div>
+      <div class="fg"><label>รุ่น/ปี</label><input type="number" id="sp-chk-cy" min="1" max="4" oninput="calcProd('chk')"></div>
+      <div class="fg"><label>อัตรารอด (%)</label><input type="number" id="sp-chk-surv" min="50" max="100" oninput="calcProd('chk')"></div>
+    </div>
+    <div class="g3f">
+      <div class="fg"><label>ราคาขาย/ตัว (บาท)</label><input type="number" id="sp-chk-price" min="1" oninput="calcProd('chk')"></div>
+      <div class="fg"><label>ต้นทุน/รุ่น (บาท)</label><input type="number" id="sp-chk-cost" min="0" oninput="calcProd('chk')"></div>
+    </div>
+    <div class="prod-calc" id="calc-chk"></div>
+  </div>
+
+  <div class="prod-settings" style="background:linear-gradient(135deg,#f0f8ff,#e8f4fa);">
+    <h4>🐟 ปลาหมอชุมพร</h4>
+    <div class="g3f">
+      <div class="fg"><label>จำนวน/รุ่น (ตัว)</label><input type="number" id="sp-fish-n" min="1" oninput="calcProd('fish')"></div>
+      <div class="fg"><label>รุ่น/ปี</label><input type="number" id="sp-fish-cy" min="1" max="3" oninput="calcProd('fish')"></div>
+      <div class="fg"><label>น้ำหนักเฉลี่ย/ตัว (กก.)</label><input type="number" id="sp-fish-wt" min="0.1" step="0.05" oninput="calcProd('fish')"></div>
+    </div>
+    <div class="g3f">
+      <div class="fg"><label>อัตรารอด (%)</label><input type="number" id="sp-fish-surv" min="50" max="100" oninput="calcProd('fish')"></div>
+      <div class="fg"><label>ราคาขาย/กก. (บาท)</label><input type="number" id="sp-fish-price" min="1" oninput="calcProd('fish')"></div>
+      <div class="fg"><label>ต้นทุน/รุ่น (บาท)</label><input type="number" id="sp-fish-cost" min="0" oninput="calcProd('fish')"></div>
+    </div>
+    <div class="prod-calc" id="calc-fish"></div>
+  </div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+    <button class="btn bp" onclick="applySettings()">✅ บันทึกและอัปเดตทั้งหมด</button>
+    <button class="btn bs" onclick="resetSettings()">🔄 คืนค่าเริ่มต้น</button>
+  </div>
+  <div id="s-msg" style="font-size:.85rem;color:var(--gm);font-weight:600;min-height:20px;"></div>
+</div>
+
+<!-- ======= CALENDAR ======= -->
+<div id="tab-calendar" class="tab">
+  <div class="st">📅 ปฏิทินการทำงาน</div>
+  <div class="card">
+    <div class="ev-leg">
+      <div class="evl"><span class="edot" style="background:#2d6a4f;"></span>ปลูก/เพาะ</div>
+      <div class="evl"><span class="edot" style="background:#e07b39;"></span>เก็บเกี่ยว</div>
+      <div class="evl"><span class="edot" style="background:#1e6f8c;"></span>ขาย/จับ</div>
+      <div class="evl"><span class="edot" style="background:#0891b2;"></span>รดน้ำ</div>
+      <div class="evl"><span class="edot" style="background:#7c3aed;"></span>ใส่ปุ๋ย</div>
+      <div class="evl"><span class="edot" style="background:#b45309;"></span>ให้อาหาร</div>
+      <div class="evl"><span class="edot" style="background:#dc2626;"></span>ยา/วัคซีน</div>
+      <div class="evl"><span class="edot" style="background:#c1440e;"></span>การเงิน</div>
+    </div>
+    <div class="mnav">
+      <button onclick="prevM()">◀</button>
+      <select id="msel" onchange="renderCal()"></select>
+      <select id="ysel" onchange="renderCal()"></select>
+      <button onclick="nextM()">▶</button>
+      <button onclick="openAddEv()">+ เพิ่มงาน</button>
+      <button class="bgen" onclick="genCare()">🔄 สร้างงานดูแลอัตโนมัติ</button>
+    </div>
+    <div class="cgrid" id="cg"></div>
+  </div>
+</div>
+
+<!-- ======= FINANCE ======= -->
+<div id="tab-finance" class="tab">
+  <div class="st">💰 แผนการเงิน</div>
+  <div class="g4" style="margin-bottom:16px;" id="fin-stats"></div>
+
+  <div class="g2">
+    <div>
+      <div class="card">
+        <h2>📊 กระแสเงินสดรายเดือน</h2>
+        <div id="cf-chart"></div>
+      </div>
+      <div class="card">
+        <h2>🧾 Total Cash Flow (ตลอดโครงการ)</h2>
+        <div id="cf-total"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>📋 ตารางรายได้-ต้นทุน (ปีต่อปี)</h2>
+        <div id="fin-table"></div>
+      </div>
+      <div class="card">
+        <h2>📒 บันทึกรายรับ-รายจ่าย</h2>
+        <button class="btn bp" onclick="openFinMod()" style="margin-bottom:10px;">+ เพิ่มรายการ</button>
+        <div style="max-height:240px;overflow-y:auto;">
+          <table><thead><tr><th>วันที่</th><th>รายการ</th><th>ประเภท</th><th class="tr">บาท</th></tr></thead>
+          <tbody id="fin-body"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= CROPS ======= -->
+<div id="tab-crops" class="tab">
+  <div class="st">🌿 แผนปลูก / เลี้ยง / ต้นทุน (ลิ้งข้อมูลจากตั้งค่า)</div>
+  <div id="crops-content"></div>
+</div>
+
+<!-- ======= RECORD ======= -->
+<div id="tab-record" class="tab">
+  <div class="st">👷 บันทึกงานประจำวัน (รายคนงาน)</div>
+
+  <div class="g2">
+    <div class="card">
+      <h2>👤 จัดการคนงาน</h2>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input type="text" id="worker-name" placeholder="ชื่อคนงาน" style="flex:1;padding:8px 10px;border:1.5px solid #d0e8d4;border-radius:7px;font-family:'Sarabun',sans-serif;">
+        <button class="btn bp" onclick="addWorker()">+ เพิ่ม</button>
+      </div>
+      <div id="worker-list"></div>
+    </div>
+    <div class="card">
+      <h2>📝 บันทึกประจำวัน</h2>
+      <div class="g2f">
+        <div class="fg"><label>วันที่</label><input type="date" id="log-date"></div>
+        <div class="fg"><label>สภาพอากาศ</label>
+          <select id="log-wx">
+            <option>☀️ แดดจัด</option><option>⛅ มีเมฆ</option>
+            <option>🌧️ ฝนตก</option><option>🌩️ ฟ้าคะนอง</option><option>🌫️ หมอก</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label>หมายเหตุทั่วไป</label><textarea id="log-note" rows="2" style="width:100%;padding:8px;border:1.5px solid #d0e8d4;border-radius:7px;font-family:'Sarabun',sans-serif;" placeholder="เหตุการณ์ทั่วไป ปัญหา สังเกต..."></textarea></div>
+      <div id="worker-tasks-form"></div>
+      <div class="frow" style="margin-top:10px;">
+        <button class="btn bs" onclick="clearLogForm()">ล้าง</button>
+        <button class="btn bp" onclick="saveLog()">💾 บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📂 ประวัติบันทึก</h2>
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+      <input type="month" id="log-filter-month" style="padding:7px 10px;border:1.5px solid #d0e8d4;border-radius:7px;font-family:'Sarabun',sans-serif;" onchange="renderLogs()">
+      <input type="text" id="log-filter-worker" placeholder="กรองตามชื่อคนงาน" style="padding:7px 10px;border:1.5px solid #d0e8d4;border-radius:7px;font-family:'Sarabun',sans-serif;flex:1;" oninput="renderLogs()">
+      <button class="btn bs" onclick="document.getElementById('log-filter-month').value='';document.getElementById('log-filter-worker').value='';renderLogs()">ล้างตัวกรอง</button>
+    </div>
+    <div id="log-history"></div>
+  </div>
+</div>
+
+</main>
+
+<!-- MODALS -->
+<div class="mo" id="mod-ev">
+  <div class="md">
+    <button class="mc" onclick="closeM('mod-ev')">✕</button>
+    <h3>📅 เพิ่มงานในปฏิทิน</h3>
+    <div class="fg"><label>วันที่</label><input type="date" id="ev-date"></div>
+    <div class="fg"><label>ประเภทงาน</label>
+      <select id="ev-type" onchange="updateEvForm()">
+        <option value="plant">🌱 ปลูก/เพาะ</option><option value="harvest">🌾 เก็บเกี่ยว</option>
+        <option value="sell">💰 ขาย/จับ</option><option value="water">💧 รดน้ำ</option>
+        <option value="fertilize">🧪 ใส่ปุ๋ย</option><option value="feed">🐓 ให้อาหารสัตว์</option>
+        <option value="medicine">💉 ยา/วัคซีน</option><option value="finance">💵 การเงิน</option>
+      </select>
+    </div>
+    <div class="fg" id="ev-fert-row" style="display:none;"><label>สูตรปุ๋ย</label>
+      <select id="ev-fert">
+        <option>46-0-0 (ยูเรีย) – เร่งการเจริญ</option><option>15-15-15 – รองพื้นทั่วไป</option>
+        <option>13-13-21 – ออกดอก/ฝัก</option><option>16-20-0 – ผักใบ</option>
+        <option>20-20-20 – ฉีดพ่นทางใบ</option><option>10-40-10 – เร่งดอก</option>
+        <option>ปุ๋ยคอก/ปุ๋ยอินทรีย์</option><option value="c">อื่นๆ (พิมพ์เอง)</option>
+      </select>
+    </div>
+    <div class="fg" id="ev-fert-cust" style="display:none;"><label>สูตรปุ๋ย (กรอกเอง)</label><input type="text" id="ev-fert-txt" placeholder="เช่น 8-24-24"></div>
+    <div class="fg" id="ev-feed-row" style="display:none;"><label>ชนิดอาหาร</label>
+      <select id="ev-feed"><option>อาหารสำเร็จรูปไก่เล็ก</option><option>รำ+ข้าวโพด+กากถั่ว (ไก่รุ่น)</option><option>อาหารเม็ดลอยน้ำปลา</option><option>ไข่มด/หนอนแมลงวัน (ปลา)</option><option>เศษผักจากฟาร์ม</option></select>
+    </div>
+    <div class="fg"><label>รายละเอียด</label><input type="text" id="ev-detail" placeholder="เพิ่มเติม เช่น แปลง A, บ่อ 1..."></div>
+    <div class="frow"><button class="btn bs" onclick="closeM('mod-ev')">ยกเลิก</button><button class="btn bp" onclick="saveEv()">บันทึก</button></div>
+  </div>
+</div>
+
+<div class="mo" id="mod-fin">
+  <div class="md">
+    <button class="mc" onclick="closeM('mod-fin')">✕</button>
+    <h3>💵 บันทึกรายรับ-รายจ่าย</h3>
+    <div class="g2f">
+      <div class="fg"><label>วันที่</label><input type="date" id="fn-date"></div>
+      <div class="fg"><label>ประเภท</label><select id="fn-type"><option value="income">รายรับ</option><option value="expense">รายจ่าย</option></select></div>
+    </div>
+    <div class="fg"><label>รายการ</label><input type="text" id="fn-desc" placeholder="เช่น ขายถั่ว 20 กก."></div>
+    <div class="g2f">
+      <div class="fg"><label>จำนวน (บาท)</label><input type="number" id="fn-amt" min="0"></div>
+      <div class="fg"><label>หมวด</label>
+        <select id="fn-cat"><option>ถั่วฝักยาว</option><option>ผักระยะสั้น</option><option>กล้าผัก</option><option>ไก่บ้าน</option><option>ปลาหมอ</option><option>ต้นทุนวัสดุ</option><option>ค่าปุ๋ย/ยา</option><option>ค่าแรงงาน</option><option>อื่นๆ</option></select>
+      </div>
+    </div>
+    <div class="frow"><button class="btn bs" onclick="closeM('mod-fin')">ยกเลิก</button><button class="btn bp" onclick="saveFin()">บันทึก</button></div>
+  </div>
+</div>
+
+<div class="mo" id="mod-day">
+  <div class="md">
+    <button class="mc" onclick="closeM('mod-day')">✕</button>
+    <h3 id="day-title">รายละเอียดวัน</h3>
+    <div id="day-body"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONSTANTS
+// ============================================================
+const MN=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน',
+  'กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const DN=['อา','จ','อ','พ','พฤ','ศ','ส'];
+const TC={plant:'c-plant',harvest:'c-harvest',sell:'c-sell',water:'c-water',
+  fertilize:'c-fertilize',feed:'c-feed',medicine:'c-medicine',finance:'c-finance'};
+const TL={plant:'ปลูก/เพาะ',harvest:'เก็บเกี่ยว',sell:'ขาย/จับ',water:'รดน้ำ',
+  fertilize:'ใส่ปุ๋ย',feed:'ให้อาหาร',medicine:'ยา/วัคซีน',finance:'การเงิน'};
+
+// ============================================================
+// DEFAULT STATE
+// ============================================================
+function defaultState(){
+  return {
+    settings:{
+      yrStart:2569,yrEnd:2571,mStart:2,capital:20000,grow:5,
+      bean:{area:200,cy:4,yield:120,price:20,cost:1350,fert:'15-15-15, 46-0-0, 13-13-21'},
+      veg:{area:120,cy:12,yield:75,price:25,cost:695,fert:'16-20-0, 46-0-0'},
+      seed:{trays:50,cy:18,price:45,cost:600,type:'มะเขือเทศ, พริก, กะหล่ำ'},
+      chk:{n:30,cy:2,surv:93,price:300,cost:5150},
+      fish:{n:500,cy:1.5,wt:0.35,surv:80,price:70,cost:4150}
+    },
+    events: defaultEvents(),
+    finance:[{date:'2569-03-01',desc:'ทุนเริ่มต้น',type:'income',amount:20000,cat:'อื่นๆ'}],
+    workers:[
+      {id:'w1',name:'สมชาย'},
+      {id:'w2',name:'สมหญิง'}
+    ],
+    logs:[]
+  };
+}
+
+function defaultEvents(){
+  const ev=[],a=(d,t,de)=>ev.push({date:d,type:t,detail:de});
+  a('2569-03-01','plant','ปลูกถั่วฝักยาวรอบ 1 แปลง A');
+  a('2569-03-01','plant','ปลูกผักบุ้ง+กวางตุ้งรอบแรก');
+  a('2569-03-01','plant','เพาะกล้ามะเขือเทศ 30 ถาด');
+  a('2569-03-01','feed','ซื้อลูกไก่บ้าน 30 ตัว + ให้อาหาร');
+  a('2569-03-01','feed','ปล่อยลูกปลาหมอ 500 ตัว');
+  a('2569-03-08','medicine','วัคซีนนิวคาสเซิล (ND-IB) ไก่อายุ 7 วัน');
+  a('2569-03-15','fertilize','ใส่ปุ๋ย 46-0-0 (ยูเรีย) ถั่วอายุ 15 วัน');
+  a('2569-03-20','fertilize','ใส่ปุ๋ย 20-20-20 ฉีดพ่นผักทางใบ');
+  a('2569-03-22','medicine','วัคซีนฝีดาษไก่ แทงปีก อายุ 21 วัน');
+  a('2569-03-28','harvest','เก็บผักบุ้ง+กวางตุ้งรอบแรก');
+  ['03','10','17','24'].forEach(d=>{
+    a(`2569-03-${d}`,'water','รดน้ำแปลงถั่ว+ผัก (เช้า-เย็น)');
+    a(`2569-03-${d}`,'feed','ให้อาหารไก่+ปลา ตรวจสุขภาพ');
+  });
+  a('2569-03-21','sell','ขายกล้ามะเขือเทศชุดแรก ตลาดนัด');
+  a('2569-04-01','fertilize','ใส่ปุ๋ย 13-13-21 ถั่วออกดอก');
+  a('2569-04-15','harvest','เริ่มเก็บถั่วฝักยาวรอบ 1');
+  a('2569-04-15','sell','ขายผักรอบ 1 ตลาดชุมชน');
+  a('2569-05-15','sell','ขายถั่วฝักยาวรอบ 1 ส่งร้านอาหาร');
+  a('2569-06-01','plant','ปลูกถั่วฝักยาวรอบ 2');
+  a('2569-07-01','sell','ขายไก่บ้านรุ่น 1 จำนวน 30 ตัว');
+  a('2569-08-01','feed','ซื้อลูกไก่รุ่น 2 จำนวน 40 ตัว');
+  a('2569-09-01','plant','ปลูกถั่วฝักยาวรอบ 3');
+  a('2569-10-01','sell','จับปลาหมอรุ่น 1 ขาย ~200 กก.');
+  a('2569-11-01','feed','ปล่อยลูกปลาหมอรุ่น 2');
+  a('2569-12-01','plant','ปลูกถั่วฝักยาวรอบ 4');
+  a('2569-12-15','sell','ขายไก่บ้านรุ่น 2 จำนวน 40 ตัว');
+  ['03-31','04-30','05-31','06-30','07-31','08-31','09-30','10-31','11-30','12-31'].forEach(d=>{
+    a(`2569-${d}`,'finance',`สรุปรายรับ-รายจ่าย เดือน ${d.split('-')[0]}`);
+  });
+  return ev;
+}
+
+// ============================================================
+// STATE
+// ============================================================
+let S = JSON.parse(localStorage.getItem('farmv4')||'null') || defaultState();
+function save(){ try{ localStorage.setItem('farmv4',JSON.stringify(S)); }catch(e){} }
+
+// ============================================================
+// COMPUTE PROJECTIONS (linked to settings)
+// ============================================================
+function proj(){
+  const s=S.settings, g=1+(s.grow||5)/100;
+  const years=s.yrEnd-s.yrStart;
+  const result=[];
+  for(let y=0;y<years;y++){
+    const gf=Math.pow(g,y);
+    const bInc=s.bean.yield*s.bean.price*s.bean.cy*gf;
+    const bCost=s.bean.cost*s.bean.cy;
+    const vInc=s.veg.yield*s.veg.price*s.veg.cy*gf;
+    const vCost=s.veg.cost*s.veg.cy;
+    const seInc=s.seed.trays*s.seed.price*s.seed.cy*gf;
+    const seCost=s.seed.cost*s.seed.cy;
+    const cInc=s.chk.n*(s.chk.surv/100)*s.chk.price*s.chk.cy*gf;
+    const cCost=s.chk.cost*s.chk.cy;
+    const fKg=s.fish.n*(s.fish.surv/100)*s.fish.wt;
+    const fInc=fKg*s.fish.price*s.fish.cy*gf;
+    const fCost=s.fish.cost*s.fish.cy;
+    const totInc=bInc+vInc+seInc+cInc+fInc;
+    const totCost=bCost+vCost+seCost+cCost+fCost;
+    result.push({
+      y:s.yrStart+y,
+      bean:{inc:Math.round(bInc),cost:Math.round(bCost),profit:Math.round(bInc-bCost)},
+      veg:{inc:Math.round(vInc),cost:Math.round(vCost),profit:Math.round(vInc-vCost)},
+      seed:{inc:Math.round(seInc),cost:Math.round(seCost),profit:Math.round(seInc-seCost)},
+      chk:{inc:Math.round(cInc),cost:Math.round(cCost),profit:Math.round(cInc-cCost)},
+      fish:{inc:Math.round(fInc),cost:Math.round(fCost),profit:Math.round(fInc-fCost)},
+      totInc:Math.round(totInc),totCost:Math.round(totCost),profit:Math.round(totInc-totCost)
+    });
+  }
+  return result;
+}
+
+function fmt(n){ return Math.round(n).toLocaleString(); }
+
+// ============================================================
+// OVERVIEW
+// ============================================================
+function renderOverview(){
+  const P=proj();
+  const totalInc=P.reduce((a,r)=>a+r.totInc,0);
+  const totalCost=P.reduce((a,r)=>a+r.totCost,0);
+  const totalProfit=totalInc-totalCost;
+  const cap=S.settings.capital;
+  const roi=cap>0?(totalProfit/cap*100).toFixed(1):0;
+  const payback=cap>0?(cap/((totalProfit)/(P.length*12))).toFixed(1):'-';
+  document.getElementById('ov-stats').innerHTML=`
+    <div class="sb gr"><div class="v">${fmt(cap)}</div><div class="l">ทุนเริ่มต้น (บ.)</div></div>
+    <div class="sb go"><div class="v">${fmt(totalInc)}</div><div class="l">รายได้รวม (บ.)</div></div>
+    <div class="sb ea"><div class="v">${fmt(totalCost)}</div><div class="l">ต้นทุนรวม (บ.)</div></div>
+    <div class="sb bl"><div class="v">${fmt(totalProfit)}</div><div class="l">กำไรสุทธิ (บ.)</div></div>
+    <div class="sb pu"><div class="v">${roi}%</div><div class="l">ROI (% ของทุน)</div></div>
+  `;
+  // Summary table
+  let tbl=`<table><thead><tr><th>สินค้า</th>${P.map(r=>`<th class="tr">ปี ${r.y}</th>`).join('')}<th class="tr">รวม</th></tr></thead><tbody>`;
+  const rows=[
+    {label:'🫘 ถั่วฝักยาว',key:'bean'},
+    {label:'🥬 ผักระยะสั้น',key:'veg'},
+    {label:'🌱 กล้าผัก',key:'seed'},
+    {label:'🐓 ไก่บ้าน',key:'chk'},
+    {label:'🐟 ปลาหมอ',key:'fish'},
+  ];
+  rows.forEach(r=>{
+    const tot=P.reduce((a,p)=>a+p[r.key].inc,0);
+    tbl+=`<tr><td>${r.label}</td>${P.map(p=>`<td class="tr pos">${fmt(p[r.key].inc)}</td>`).join('')}<td class="tr pos">${fmt(tot)}</td></tr>`;
+  });
+  const totI=P.reduce((a,p)=>a+p.totInc,0),totC=P.reduce((a,p)=>a+p.totCost,0);
+  tbl+=`<tr class="sub-total"><td>รายได้รวม</td>${P.map(p=>`<td class="tr pos">${fmt(p.totInc)}</td>`).join('')}<td class="tr pos">${fmt(totI)}</td></tr>`;
+  tbl+=`<tr><td>ต้นทุนรวม</td>${P.map(p=>`<td class="tr neg">${fmt(p.totCost)}</td>`).join('')}<td class="tr neg">${fmt(totC)}</td></tr>`;
+  tbl+=`<tr class="sub-total"><td>กำไรสุทธิ</td>${P.map(p=>`<td class="tr pos">${fmt(p.profit)}</td>`).join('')}<td class="tr pos">${fmt(totI-totC)}</td></tr>`;
+  tbl+=`</tbody></table>`;
+  document.getElementById('ov-summary-table').innerHTML=tbl;
+
+  // Cashflow bars (quarterly)
+  const quarters=[];
+  P.forEach((yr,yi)=>{
+    [0,1,2,3].forEach(q=>{
+      const qInc=yr.totInc/4, qCost=yr.totCost/4;
+      quarters.push({label:`${['Q1','Q2','Q3','Q4'][q]} ปี${yr.y}`,inc:qInc,cost:qCost,cum:0});
+    });
+  });
+  let cum=cap;
+  quarters.forEach(q=>{q.cum=cum+=q.inc-q.cost;});
+  const maxCum=Math.max(...quarters.map(q=>q.cum));
+  let barsHtml='';
+  quarters.forEach(q=>{
+    const pct=Math.max(5,q.cum/maxCum*100).toFixed(0);
+    barsHtml+=`<div class="prow"><div class="plbl"><span style="font-size:.72rem;">${q.label}</span><span style="font-size:.72rem;">${fmt(q.cum)} บ.</span></div><div class="cbar"><div class="cfill" style="width:${pct}%;${q.cum>=cap?'background:var(--gold);':''}"></div></div></div>`;
+  });
+  document.getElementById('ov-cashflow-bars').innerHTML=barsHtml;
+
+  // Products
+  const s=S.settings;
+  document.getElementById('ov-products').innerHTML=`
+    <div style="border-left:4px solid var(--gl);padding:9px 12px;margin-bottom:8px;background:#f8fff8;border-radius:0 8px 8px 0;">
+      <strong>🫘 ถั่วฝักยาว</strong> – ${s.bean.area} ตร.ม. | ${s.bean.cy} รอบ/ปี | ${s.bean.yield} กก./รอบ
+      <div style="font-size:.78rem;color:#666;margin-top:3px;">ขาย ${s.bean.price} บ./กก. | ต้นทุน ${fmt(s.bean.cost)} บ./รอบ | ปุ๋ย: ${s.bean.fert||'-'}</div>
+    </div>
+    <div style="border-left:4px solid #52b788;padding:9px 12px;margin-bottom:8px;background:#f8fff8;border-radius:0 8px 8px 0;">
+      <strong>🥬 ผักระยะสั้น</strong> – ${s.veg.area} ตร.ม. | ${s.veg.cy} รอบ/ปี | ${s.veg.yield} กก./รอบ
+      <div style="font-size:.78rem;color:#666;margin-top:3px;">ขาย ${s.veg.price} บ./กก. | ต้นทุน ${fmt(s.veg.cost)} บ./รอบ | ปุ๋ย: ${s.veg.fert||'-'}</div>
+    </div>
+    <div style="border-left:4px solid var(--pu);padding:9px 12px;margin-bottom:8px;background:#faf8ff;border-radius:0 8px 8px 0;">
+      <strong>🌱 กล้าผัก</strong> – ${s.seed.trays} ถาด/รอบ | ${s.seed.cy} รอบ/ปี | ขาย ${s.seed.price} บ./ถาด
+      <div style="font-size:.78rem;color:#666;margin-top:3px;">ต้นทุน ${fmt(s.seed.cost)} บ./รอบ | ชนิด: ${s.seed.type||'-'}</div>
+    </div>
+    <div style="border-left:4px solid #e07b39;padding:9px 12px;margin-bottom:8px;background:#fffaf5;border-radius:0 8px 8px 0;">
+      <strong>🐓 ไก่บ้าน</strong> – ${s.chk.n} ตัว/รุ่น | ${s.chk.cy} รุ่น/ปี | อัตรารอด ${s.chk.surv}%
+      <div style="font-size:.78rem;color:#666;margin-top:3px;">ขาย ${s.chk.price} บ./ตัว | ต้นทุน ${fmt(s.chk.cost)} บ./รุ่น</div>
+    </div>
+    <div style="border-left:4px solid var(--blue);padding:9px 12px;background:#f5faff;border-radius:0 8px 8px 0;">
+      <strong>🐟 ปลาหมอชุมพร</strong> – ${s.fish.n} ตัว/รุ่น | ${s.fish.cy} รุ่น/ปี | รอด ${s.fish.surv}% | ${s.fish.wt} กก./ตัว
+      <div style="font-size:.78rem;color:#666;margin-top:3px;">ขาย ${s.fish.price} บ./กก. | ต้นทุน ${fmt(s.fish.cost)} บ./รุ่น</div>
+    </div>
+  `;
+
+  // Timeline
+  const s2=S.settings;
+  document.getElementById('ov-timeline').innerHTML=`
+    <div class="tli"><div class="tldot" style="background:#2d6a4f;"></div><div class="tlc"><div class="tld">${MN[s2.mStart]} ${s2.yrStart}</div><div class="tlt">🚀 เริ่มต้นทุนเริ่มต้น ${fmt(s2.capital)} บาท</div><div class="tlde">ปลูกถั่ว+ผัก+กล้า | ลูกไก่+ปลา</div></div></div>
+    <div class="tli"><div class="tldot" style="background:#e07b39;"></div><div class="tlc"><div class="tld">+2 เดือน</div><div class="tlt">🌾 เก็บเกี่ยวครั้งแรก</div><div class="tlde">ผักรอบแรก | กล้าขาย</div></div></div>
+    <div class="tli"><div class="tldot" style="background:#1e6f8c;"></div><div class="tlc"><div class="tld">+4–5 เดือน</div><div class="tlt">🐓 จำหน่ายไก่รุ่นแรก</div><div class="tlde">${s2.chk.n} ตัว × ${s2.chk.price} บ.</div></div></div>
+    <div class="tli"><div class="tldot" style="background:#7b5ea7;"></div><div class="tlc"><div class="tld">+6–8 เดือน</div><div class="tlt">🐟 จำหน่ายปลาหมอรุ่นแรก</div><div class="tlde">${Math.round(s2.fish.n*s2.fish.surv/100*s2.fish.wt)} กก. × ${s2.fish.price} บ./กก.</div></div></div>
+    <div class="tli"><div class="tldot" style="background:#c8960c;"></div><div class="tlc"><div class="tld">ปีที่ 2</div><div class="tlt">📈 กำไรเต็มรูปแบบ</div><div class="tlde">รายได้ ~${fmt(P.length>1?P[1].totInc:P[0].totInc)} บ./ปี</div></div></div>
+  `;
+  updateHeaderSub();
+}
+
+// ============================================================
+// SETTINGS
+// ============================================================
+function loadSettingForm(){
+  const s=S.settings;
+  document.getElementById('s-yr1').value=s.yrStart;
+  document.getElementById('s-yr2').value=s.yrEnd;
+  document.getElementById('s-m1').value=s.mStart;
+  document.getElementById('s-cap').value=s.capital;
+  document.getElementById('s-grow').value=s.grow||5;
+  document.getElementById('sp-bean-area').value=s.bean.area;
+  document.getElementById('sp-bean-cy').value=s.bean.cy;
+  document.getElementById('sp-bean-yield').value=s.bean.yield;
+  document.getElementById('sp-bean-price').value=s.bean.price;
+  document.getElementById('sp-bean-cost').value=s.bean.cost;
+  document.getElementById('sp-bean-fert').value=s.bean.fert||'';
+  document.getElementById('sp-veg-area').value=s.veg.area;
+  document.getElementById('sp-veg-cy').value=s.veg.cy;
+  document.getElementById('sp-veg-yield').value=s.veg.yield;
+  document.getElementById('sp-veg-price').value=s.veg.price;
+  document.getElementById('sp-veg-cost').value=s.veg.cost;
+  document.getElementById('sp-veg-fert').value=s.veg.fert||'';
+  document.getElementById('sp-seed-trays').value=s.seed.trays;
+  document.getElementById('sp-seed-cy').value=s.seed.cy;
+  document.getElementById('sp-seed-price').value=s.seed.price;
+  document.getElementById('sp-seed-cost').value=s.seed.cost;
+  document.getElementById('sp-seed-type').value=s.seed.type||'';
+  document.getElementById('sp-chk-n').value=s.chk.n;
+  document.getElementById('sp-chk-cy').value=s.chk.cy;
+  document.getElementById('sp-chk-surv').value=s.chk.surv;
+  document.getElementById('sp-chk-price').value=s.chk.price;
+  document.getElementById('sp-chk-cost').value=s.chk.cost;
+  document.getElementById('sp-fish-n').value=s.fish.n;
+  document.getElementById('sp-fish-cy').value=s.fish.cy;
+  document.getElementById('sp-fish-wt').value=s.fish.wt;
+  document.getElementById('sp-fish-surv').value=s.fish.surv;
+  document.getElementById('sp-fish-price').value=s.fish.price;
+  document.getElementById('sp-fish-cost').value=s.fish.cost;
+  ['bean','veg','seed','chk','fish'].forEach(k=>calcProd(k));
+}
+
+function calcProd(k){
+  const get=id=>parseFloat(document.getElementById(id)?.value)||0;
+  let html='';
+  if(k==='bean'){
+    const inc=get('sp-bean-yield')*get('sp-bean-price'), cost=get('sp-bean-cost');
+    const profit=inc-cost, ann=profit*get('sp-bean-cy');
+    html=`<div class="cr"><span>รายได้/รอบ</span><span class="pos">${fmt(inc)} บ.</span></div>
+    <div class="cr"><span>ต้นทุน/รอบ</span><span class="neg">${fmt(cost)} บ.</span></div>
+    <div class="cr"><span>กำไร/รอบ</span><span class="${profit>=0?'pos':'neg'}">${fmt(profit)} บ.</span></div>
+    <div class="cr"><span>กำไร/ปี (${get('sp-bean-cy')} รอบ)</span><span class="pos">${fmt(ann)} บ.</span></div>`;
+  }else if(k==='veg'){
+    const inc=get('sp-veg-yield')*get('sp-veg-price'), cost=get('sp-veg-cost');
+    const profit=inc-cost, ann=profit*get('sp-veg-cy');
+    html=`<div class="cr"><span>รายได้/รอบ</span><span class="pos">${fmt(inc)} บ.</span></div>
+    <div class="cr"><span>ต้นทุน/รอบ</span><span class="neg">${fmt(cost)} บ.</span></div>
+    <div class="cr"><span>กำไร/รอบ</span><span class="${profit>=0?'pos':'neg'}">${fmt(profit)} บ.</span></div>
+    <div class="cr"><span>กำไร/ปี (${get('sp-veg-cy')} รอบ)</span><span class="pos">${fmt(ann)} บ.</span></div>`;
+  }else if(k==='seed'){
+    const inc=get('sp-seed-trays')*get('sp-seed-price'), cost=get('sp-seed-cost');
+    const profit=inc-cost, ann=profit*get('sp-seed-cy');
+    html=`<div class="cr"><span>รายได้/รอบ (${get('sp-seed-trays')} ถาด)</span><span class="pos">${fmt(inc)} บ.</span></div>
+    <div class="cr"><span>ต้นทุน/รอบ</span><span class="neg">${fmt(cost)} บ.</span></div>
+    <div class="cr"><span>กำไร/รอบ</span><span class="${profit>=0?'pos':'neg'}">${fmt(profit)} บ.</span></div>
+    <div class="cr"><span>กำไร/ปี (${get('sp-seed-cy')} รอบ)</span><span class="pos">${fmt(ann)} บ.</span></div>`;
+  }else if(k==='chk'){
+    const sold=Math.round(get('sp-chk-n')*(get('sp-chk-surv')/100));
+    const inc=sold*get('sp-chk-price'), cost=get('sp-chk-cost');
+    const profit=inc-cost, ann=profit*get('sp-chk-cy');
+    html=`<div class="cr"><span>ขายได้ ${sold} ตัว × ${get('sp-chk-price')} บ.</span><span class="pos">${fmt(inc)} บ.</span></div>
+    <div class="cr"><span>ต้นทุน/รุ่น</span><span class="neg">${fmt(cost)} บ.</span></div>
+    <div class="cr"><span>กำไร/รุ่น</span><span class="${profit>=0?'pos':'neg'}">${fmt(profit)} บ.</span></div>
+    <div class="cr"><span>กำไร/ปี (${get('sp-chk-cy')} รุ่น)</span><span class="pos">${fmt(ann)} บ.</span></div>`;
+  }else if(k==='fish'){
+    const kg=Math.round(get('sp-fish-n')*(get('sp-fish-surv')/100)*get('sp-fish-wt'));
+    const inc=kg*get('sp-fish-price'), cost=get('sp-fish-cost');
+    const profit=inc-cost, ann=profit*get('sp-fish-cy');
+    html=`<div class="cr"><span>ผลผลิต ~${kg} กก. × ${get('sp-fish-price')} บ./กก.</span><span class="pos">${fmt(inc)} บ.</span></div>
+    <div class="cr"><span>ต้นทุน/รุ่น</span><span class="neg">${fmt(cost)} บ.</span></div>
+    <div class="cr"><span>กำไร/รุ่น</span><span class="${profit>=0?'pos':'neg'}">${fmt(profit)} บ.</span></div>
+    <div class="cr"><span>กำไร/ปี (${get('sp-fish-cy')} รุ่น)</span><span class="pos">${fmt(ann)} บ.</span></div>`;
+  }
+  const el=document.getElementById('calc-'+k);
+  if(el) el.innerHTML=html;
+}
+
+function applySettings(){
+  const g=id=>document.getElementById(id)?.value;
+  const gn=id=>parseFloat(g(id))||0;
+  S.settings={
+    yrStart:+g('s-yr1'),yrEnd:+g('s-yr2'),mStart:+g('s-m1'),
+    capital:gn('s-cap'),grow:gn('s-grow'),
+    bean:{area:gn('sp-bean-area'),cy:gn('sp-bean-cy'),yield:gn('sp-bean-yield'),price:gn('sp-bean-price'),cost:gn('sp-bean-cost'),fert:g('sp-bean-fert')},
+    veg:{area:gn('sp-veg-area'),cy:gn('sp-veg-cy'),yield:gn('sp-veg-yield'),price:gn('sp-veg-price'),cost:gn('sp-veg-cost'),fert:g('sp-veg-fert')},
+    seed:{trays:gn('sp-seed-trays'),cy:gn('sp-seed-cy'),price:gn('sp-seed-price'),cost:gn('sp-seed-cost'),type:g('sp-seed-type')},
+    chk:{n:gn('sp-chk-n'),cy:gn('sp-chk-cy'),surv:gn('sp-chk-surv'),price:gn('sp-chk-price'),cost:gn('sp-chk-cost')},
+    fish:{n:gn('sp-fish-n'),cy:gn('sp-fish-cy'),wt:gn('sp-fish-wt'),surv:gn('sp-fish-surv'),price:gn('sp-fish-price'),cost:gn('sp-fish-cost')}
+  };
+  save();
+  renderAll();
+  document.getElementById('s-msg').textContent='✅ บันทึกเรียบร้อย! ทุกหน้าอัปเดตแล้ว';
+  setTimeout(()=>document.getElementById('s-msg').textContent='',3000);
+}
+
+function resetSettings(){
+  if(!confirm('รีเซ็ตการตั้งค่าทั้งหมดกลับค่าเริ่มต้น?')) return;
+  S.settings=defaultState().settings;
+  save(); loadSettingForm(); renderAll();
+  document.getElementById('s-msg').textContent='🔄 คืนค่าเริ่มต้นแล้ว';
+  setTimeout(()=>document.getElementById('s-msg').textContent='',2000);
+}
+
+function updateHeaderSub(){
+  const s=S.settings;
+  document.getElementById('hdr-sub').textContent=`ทุนเริ่มต้น ${fmt(s.capital)} บาท | ${MN[s.mStart]} ${s.yrStart} – ${MN[s.mStart]} ${s.yrEnd}`;
+}
+
+// ============================================================
+// FINANCE
+// ============================================================
+function renderFinance(){
+  const P=proj();
+  const s=S.settings;
+  let totIn=0,totOut=0;
+  S.finance.forEach(f=>{ if(f.type==='income') totIn+=f.amount; else totOut+=f.amount; });
+  const actualBal=s.capital+(totIn-s.capital)- totOut;
+  document.getElementById('fin-stats').innerHTML=`
+    <div class="sb gr"><div class="v">${fmt(s.capital)}</div><div class="l">ทุนเริ่มต้น (บ.)</div></div>
+    <div class="sb go"><div class="v">${fmt(totIn)}</div><div class="l">รายรับจริง (บ.)</div></div>
+    <div class="sb re"><div class="v">${fmt(totOut)}</div><div class="l">รายจ่ายจริง (บ.)</div></div>
+    <div class="sb bl"><div class="v">${fmt(s.capital+totIn-totOut)}</div><div class="l">เงินคงเหลือ (บ.)</div></div>
+  `;
+
+  // Finance table
+  let tbl=`<table><thead><tr><th>สินค้า</th>${P.map(r=>`<th class="tr">ปี ${r.y}</th>`).join('')}</tr></thead><tbody>`;
+  [['🫘 ถั่วฝักยาว','bean'],['🥬 ผักระยะสั้น','veg'],['🌱 กล้าผัก','seed'],['🐓 ไก่บ้าน','chk'],['🐟 ปลาหมอ','fish']].forEach(([lb,k])=>{
+    tbl+=`<tr><td>${lb}</td>${P.map(p=>`<td class="tr pos">${fmt(p[k].inc)}</td>`).join('')}</tr>`;
+  });
+  tbl+=`<tr class="sub-total"><td>รายได้รวม</td>${P.map(p=>`<td class="tr pos">${fmt(p.totInc)}</td>`).join('')}</tr>`;
+  tbl+=`<tr><td>ต้นทุนรวม</td>${P.map(p=>`<td class="tr neg">${fmt(p.totCost)}</td>`).join('')}</tr>`;
+  tbl+=`<tr class="sub-total"><td>กำไรสุทธิ</td>${P.map(p=>`<td class="tr pos">${fmt(p.profit)}</td>`).join('')}</tr>`;
+  tbl+=`</tbody></table>`;
+  document.getElementById('fin-table').innerHTML=tbl;
+
+  // Cash flow chart (monthly for first year)
+  const yr=P[0];
+  const mInc=yr.totInc/12, mCost=yr.totCost/12;
+  // Simulate some variation
+  const incVar=[0.6,0.8,1.0,1.1,1.2,1.0,1.3,1.1,0.9,1.4,1.0,1.2];
+  const cstVar=[2.5,0.7,0.8,0.9,1.0,0.8,1.2,1.5,0.8,1.0,1.0,0.8];
+  const months=[], startM=s.mStart;
+  for(let i=0;i<12;i++) months.push(MN[(startM+i)%12].substring(0,3));
+  const incArr=incVar.map(v=>Math.round(mInc*v));
+  const expArr=cstVar.map(v=>Math.round(mCost*v));
+  const maxV=Math.max(...incArr,...expArr);
+  let chartHtml=`<div class="cf-bar-wrap">`;
+  for(let i=0;i<12;i++){
+    const ih=Math.max(4,(incArr[i]/maxV*120)).toFixed(0);
+    const eh=Math.max(4,(expArr[i]/maxV*120)).toFixed(0);
+    chartHtml+=`<div class="cf-month"><div class="cf-inc" style="height:${ih}px;flex:1;" title="รายรับ ${fmt(incArr[i])} บ."></div><div class="cf-exp" style="height:${eh}px;flex:1;" title="รายจ่าย ${fmt(expArr[i])} บ."></div></div>`;
+  }
+  chartHtml+=`</div><div class="cf-labels">${months.map(m=>`<div class="cf-label">${m}</div>`).join('')}</div>`;
+  chartHtml+=`<div class="cf-legend"><span><span class="cf-dot" style="background:var(--gl);"></span>รายรับ</span><span><span class="cf-dot" style="background:#e07b39;"></span>รายจ่าย</span></div>`;
+  document.getElementById('cf-chart').innerHTML=chartHtml;
+
+  // Total Cash Flow
+  let cum=s.capital, cfHtml='';
+  cfHtml+=`<div class="cf-section-head">💰 กระแสเงินสด (ประมาณการ)</div>`;
+  cfHtml+=`<div class="cf-total-row"><span>ทุนเริ่มต้น</span><span class="pos">${fmt(s.capital)} บาท</span></div>`;
+  P.forEach((yr,i)=>{
+    cfHtml+=`<div class="cf-section-head">📅 ปี ${yr.y}</div>`;
+    cfHtml+=`<div class="cf-total-row"><span>รายได้รวม</span><span class="pos">+ ${fmt(yr.totInc)} บาท</span></div>`;
+    cfHtml+=`<div class="cf-total-row"><span>ต้นทุนรวม</span><span class="neg">- ${fmt(yr.totCost)} บาท</span></div>`;
+    cfHtml+=`<div class="cf-total-row"><span>กำไรสุทธิปี ${yr.y}</span><span class="pos">${fmt(yr.profit)} บาท</span></div>`;
+    cum+=yr.profit;
+    cfHtml+=`<div class="cf-total-row" style="font-size:.92rem;color:var(--blue);font-weight:600;"><span>เงินสะสม ณ สิ้นปี ${yr.y}</span><span>${fmt(cum)} บาท</span></div>`;
+  });
+  const totalProfit=P.reduce((a,r)=>a+r.profit,0);
+  const roi=s.capital>0?(totalProfit/s.capital*100).toFixed(1):0;
+  cfHtml+=`<div class="cf-section-head" style="background:var(--gold);color:var(--gd);">📊 สรุปตลอดโครงการ</div>`;
+  cfHtml+=`<div class="cf-total-row"><span>กำไรสุทธิรวม</span><span class="pos">${fmt(totalProfit)} บาท</span></div>`;
+  cfHtml+=`<div class="cf-total-row"><span>ผลตอบแทนรวม (ทุน + กำไร)</span><span class="pos">${fmt(s.capital+totalProfit)} บาท</span></div>`;
+  cfHtml+=`<div class="cf-total-row"><span><strong>ROI</strong></span><span class="pos"><strong>${roi}%</strong></span></div>`;
+  const payMonths=s.capital>0&&totalProfit>0?Math.ceil(s.capital/(totalProfit/(P.length*12))):'-';
+  cfHtml+=`<div class="cf-total-row"><span>คืนทุนภายใน (เดือน)</span><span class="pos">~${payMonths} เดือน</span></div>`;
+  document.getElementById('cf-total').innerHTML=cfHtml;
+
+  // Finance body
+  renderFinBody();
+}
+
+function renderFinBody(){
+  const tb=document.getElementById('fin-body');
+  tb.innerHTML=S.finance.slice().reverse().map(f=>`
+    <tr>
+      <td>${f.date}</td>
+      <td>${f.desc}</td>
+      <td><span class="tag ${f.type==='income'?'tg':'to'}">${f.type==='income'?'รายรับ':'รายจ่าย'}</span> <small style="color:#999;">${f.cat}</small></td>
+      <td class="tr ${f.type==='income'?'pos':'neg'}">${f.type==='expense'?'-':''}${fmt(f.amount)}</td>
+    </tr>`).join('');
+}
+
+// ============================================================
+// CROPS - dynamically generated from settings
+// ============================================================
+function renderCrops(){
+  const s=S.settings;
+  const P=proj();
+  const years=P.length;
+  let html='';
+
+  // BEAN
+  const bYield=s.bean.yield, bPrice=s.bean.price, bCost=s.bean.cost, bCy=s.bean.cy;
+  const bProfit=bYield*bPrice-bCost;
+  let bRows='';
+  let rnd=0;
+  P.forEach((yr,yi)=>{
+    const gf=Math.pow(1+(s.grow||5)/100,yi);
+    for(let c=0;c<bCy;c++){
+      rnd++;
+      const inc=Math.round(bYield*bPrice*gf), profit=inc-bCost;
+      bRows+=`<tr><td>รอบ ${rnd}</td><td>ปี ${yr.y} รอบที่ ${c+1}</td><td>${bYield} กก.</td><td class="tr pos">${fmt(inc)}</td><td class="tr neg">${fmt(bCost)}</td><td class="tr pos">${fmt(profit)}</td></tr>`;
+    }
+  });
+  const bTotInc=P.reduce((a,yr,yi)=>a+Math.round(bYield*bPrice*Math.pow(1+(s.grow||5)/100,yi)*bCy),0);
+  const bTotCost=bCost*bCy*years;
+  html+=`
+  <div class="card">
+    <h2>🫘 ถั่วฝักยาว – ${s.bean.area} ตร.ม. | ${bCy} รอบ/ปี | ขาย ${bPrice} บ./กก.</h2>
+    <div class="costbox">
+      <div class="cbt">ต้นทุน/รอบ: ${fmt(bCost)} บาท | รายได้/รอบ: ${fmt(bYield*bPrice)} บาท | <span class="${bProfit>=0?'pos':'neg'}">กำไร/รอบ: ${fmt(bProfit)} บ.</span></div>
+      <div class="cr2"><span>สูตรปุ๋ยหลัก</span><span>${s.bean.fert||'ไม่ระบุ'}</span></div>
+      <div class="cr2"><span>ผลผลิต/รอบ</span><span>${bYield} กก.</span></div>
+      <div class="cr2"><span>พื้นที่เพาะปลูก</span><span>${s.bean.area} ตร.ม.</span></div>
+    </div>
+    <table class="cycle-table" style="margin-top:12px;">
+      <thead><tr><th>#</th><th>ช่วงเวลา</th><th>ผลผลิต</th><th class="tr">รายได้</th><th class="tr">ต้นทุน</th><th class="tr">กำไร</th></tr></thead>
+      <tbody>${bRows}</tbody>
+      <tfoot><tr class="total"><td colspan="2">รวม ${rnd} รอบ (${years} ปี)</td><td>${bYield*bCy*years} กก.</td><td class="tr pos">${fmt(bTotInc)}</td><td class="tr neg">${fmt(bTotCost)}</td><td class="tr pos">${fmt(bTotInc-bTotCost)}</td></tr></tfoot>
+    </table>
+  </div>`;
+
+  // VEG
+  const vY=s.veg.yield,vP=s.veg.price,vC=s.veg.cost,vCy=s.veg.cy;
+  const vProfit=vY*vP-vC;
+  let vRows='';let vrnd=0;
+  P.forEach((yr,yi)=>{
+    const gf=Math.pow(1+(s.grow||5)/100,yi);
+    for(let c=0;c<vCy&&c<3;c++){vrnd++;const inc=Math.round(vY*vP*gf);vRows+=`<tr><td>รอบ ${vrnd}</td><td>ปี ${yr.y} รอบที่ ${c+1}</td><td>${vY} กก.</td><td class="tr pos">${fmt(inc)}</td><td class="tr neg">${fmt(vC)}</td><td class="tr pos">${fmt(inc-vC)}</td></tr>`;}
+    if(vCy>3){const inc=Math.round(vY*vP*gf*(vCy-3));vRows+=`<tr><td>...</td><td>ปี ${yr.y} รอบ 4–${vCy}</td><td>${vY*(vCy-3)} กก.</td><td class="tr pos">${fmt(inc)}</td><td class="tr neg">${fmt(vC*(vCy-3))}</td><td class="tr pos">${fmt(inc-vC*(vCy-3))}</td></tr>`;vrnd+=vCy-3;}
+  });
+  const vTotInc=P.reduce((a,yr,yi)=>a+Math.round(vY*vP*Math.pow(1+(s.grow||5)/100,yi)*vCy),0);
+  const vTotCost=vC*vCy*years;
+  html+=`
+  <div class="card">
+    <h2>🥬 ผักระยะสั้น – ${s.veg.area} ตร.ม. | ${vCy} รอบ/ปี | ขาย ${vP} บ./กก.</h2>
+    <div class="costbox">
+      <div class="cbt">ต้นทุน/รอบ: ${fmt(vC)} บาท | รายได้/รอบ: ${fmt(vY*vP)} บาท | <span class="${vProfit>=0?'pos':'neg'}">กำไร/รอบ: ${fmt(vProfit)} บ.</span></div>
+      <div class="cr2"><span>สูตรปุ๋ยหลัก</span><span>${s.veg.fert||'ไม่ระบุ'}</span></div>
+    </div>
+    <table class="cycle-table" style="margin-top:12px;">
+      <thead><tr><th>#</th><th>ช่วงเวลา</th><th>ผลผลิต</th><th class="tr">รายได้</th><th class="tr">ต้นทุน</th><th class="tr">กำไร</th></tr></thead>
+      <tbody>${vRows}</tbody>
+      <tfoot><tr class="total"><td colspan="2">รวม ${years*vCy} รอบ (${years} ปี)</td><td>${vY*vCy*years} กก.</td><td class="tr pos">${fmt(vTotInc)}</td><td class="tr neg">${fmt(vTotCost)}</td><td class="tr pos">${fmt(vTotInc-vTotCost)}</td></tr></tfoot>
+    </table>
+  </div>`;
+
+  // SEED
+  const sT=s.seed.trays,sP=s.seed.price,sC=s.seed.cost,sCy=s.seed.cy;
+  const sProfit=sT*sP-sC;
+  const sTotInc=P.reduce((a,yr,yi)=>a+Math.round(sT*sP*Math.pow(1+(s.grow||5)/100,yi)*sCy),0);
+  const sTotCost=sC*sCy*years;
+  html+=`
+  <div class="card">
+    <h2>🌱 เพาะกล้า – ${sT} ถาด/รอบ | ${sCy} รอบ/ปี | ขาย ${sP} บ./ถาด</h2>
+    <div class="costbox">
+      <div class="cbt">ต้นทุน/รอบ: ${fmt(sC)} บาท | รายได้/รอบ: ${fmt(sT*sP)} บาท | <span class="${sProfit>=0?'pos':'neg'}">กำไร/รอบ: ${fmt(sProfit)} บ.</span></div>
+      <div class="cr2"><span>ชนิดกล้า</span><span>${s.seed.type||'ไม่ระบุ'}</span></div>
+      <div class="cr2"><span>รายได้รวม ${years} ปี (ประมาณ)</span><span class="pos">${fmt(sTotInc)} บ.</span></div>
+      <div class="cr2"><span>ต้นทุนรวม</span><span class="neg">${fmt(sTotCost)} บ.</span></div>
+      <div class="cr2"><span>กำไรรวม</span><span class="pos">${fmt(sTotInc-sTotCost)} บ.</span></div>
+    </div>
+  </div>`;
+
+  // CHICKEN
+  const cN=s.chk.n,cS=s.chk.surv/100,cPr=s.chk.price,cC=s.chk.cost,cCy=s.chk.cy;
+  const cSold=Math.round(cN*cS),cInc=cSold*cPr,cProfit=cInc-cC;
+  let cRows='';let crnd=0;
+  P.forEach((yr,yi)=>{
+    const gf=Math.pow(1+(s.grow||5)/100,yi);
+    for(let c=0;c<cCy;c++){crnd++;const inc=Math.round(cSold*cPr*gf);cRows+=`<tr><td>รุ่น ${crnd}</td><td>ปี ${yr.y} รุ่นที่ ${c+1}</td><td>${cN} ตัว (รอด ~${cSold})</td><td class="tr pos">${fmt(inc)}</td><td class="tr neg">${fmt(cC)}</td><td class="tr pos">${fmt(inc-cC)}</td></tr>`;}
+  });
+  const cTotInc=P.reduce((a,yr,yi)=>a+Math.round(cSold*cPr*Math.pow(1+(s.grow||5)/100,yi)*cCy),0);
+  const cTotCost=cC*cCy*years;
+  html+=`
+  <div class="card">
+    <h2>🐓 ไก่บ้าน – ${cN} ตัว/รุ่น | ${cCy} รุ่น/ปี | ขาย ${cPr} บ./ตัว (รอด ${s.chk.surv}%)</h2>
+    <div class="costbox">
+      <div class="cbt">ขายได้ ~${cSold} ตัว | รายได้/รุ่น: ${fmt(cInc)} บ. | ต้นทุน: ${fmt(cC)} บ. | <span class="${cProfit>=0?'pos':'neg'}">กำไร: ${fmt(cProfit)} บ.</span></div>
+    </div>
+    <table class="cycle-table" style="margin-top:12px;">
+      <thead><tr><th>#</th><th>ช่วงเวลา</th><th>จำนวน</th><th class="tr">รายได้</th><th class="tr">ต้นทุน</th><th class="tr">กำไร</th></tr></thead>
+      <tbody>${cRows}</tbody>
+      <tfoot><tr class="total"><td colspan="2">รวม ${crnd} รุ่น (${years} ปี)</td><td>${cN*cCy*years} ตัว</td><td class="tr pos">${fmt(cTotInc)}</td><td class="tr neg">${fmt(cTotCost)}</td><td class="tr pos">${fmt(cTotInc-cTotCost)}</td></tr></tfoot>
+    </table>
+  </div>`;
+
+  // FISH
+  const fN=s.fish.n,fS=s.fish.surv/100,fW=s.fish.wt,fP=s.fish.price,fC=s.fish.cost,fCy=s.fish.cy;
+  const fKg=Math.round(fN*fS*fW),fInc=Math.round(fKg*fP),fProfit=fInc-fC;
+  let fRows='';let frnd=0;
+  P.forEach((yr,yi)=>{
+    const gf=Math.pow(1+(s.grow||5)/100,yi);
+    const perYr=Math.round(fCy);
+    for(let c=0;c<perYr;c++){frnd++;const inc=Math.round(fKg*fP*gf);fRows+=`<tr><td>รุ่น ${frnd}</td><td>ปี ${yr.y} รุ่นที่ ${c+1}</td><td>~${fKg} กก.</td><td class="tr pos">${fmt(inc)}</td><td class="tr neg">${fmt(fC)}</td><td class="tr pos">${fmt(inc-fC)}</td></tr>`;}
+    if(fCy%1>=0.4){frnd++;const inc=Math.round(fKg*fP*gf*0.5);fRows+=`<tr><td>รุ่น ${frnd} (ครึ่งรุ่น)</td><td>ปี ${yr.y} ครึ่งปีหลัง</td><td>~${Math.round(fKg*0.5)} กก.</td><td class="tr pos">${fmt(inc)}</td><td class="tr neg">${fmt(Math.round(fC*0.5))}</td><td class="tr pos">${fmt(inc-Math.round(fC*0.5))}</td></tr>`;}
+  });
+  const fTotInc=P.reduce((a,yr,yi)=>a+Math.round(fKg*fP*Math.pow(1+(s.grow||5)/100,yi)*fCy),0);
+  const fTotCost=Math.round(fC*fCy*years);
+  html+=`
+  <div class="card">
+    <h2>🐟 ปลาหมอชุมพร – ${fN} ตัว/รุ่น | ${fCy} รุ่น/ปี | ขาย ${fP} บ./กก. (รอด ${s.fish.surv}%)</h2>
+    <div class="costbox">
+      <div class="cbt">ผลผลิต ~${fKg} กก./รุ่น | รายได้: ${fmt(fInc)} บ. | ต้นทุน: ${fmt(fC)} บ. | <span class="${fProfit>=0?'pos':'neg'}">กำไร: ${fmt(fProfit)} บ.</span></div>
+    </div>
+    <table class="cycle-table" style="margin-top:12px;">
+      <thead><tr><th>#</th><th>ช่วงเวลา</th><th>ผลผลิต</th><th class="tr">รายได้</th><th class="tr">ต้นทุน</th><th class="tr">กำไร</th></tr></thead>
+      <tbody>${fRows}</tbody>
+      <tfoot><tr class="total"><td colspan="2">รวม (${years} ปี)</td><td>~${Math.round(fKg*fCy*years)} กก.</td><td class="tr pos">${fmt(fTotInc)}</td><td class="tr neg">${fmt(fTotCost)}</td><td class="tr pos">${fmt(fTotInc-fTotCost)}</td></tr></tfoot>
+    </table>
+  </div>`;
+
+  document.getElementById('crops-content').innerHTML=html;
+}
+
+// ============================================================
+// CALENDAR
+// ============================================================
+let curY=0,curM2=0;
+function initCalSels(){
+  const s=S.settings;
+  curY=s.yrStart; curM2=s.mStart;
+  const ms=document.getElementById('msel'),ys=document.getElementById('ysel');
+  ms.innerHTML=MN.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+  ms.value=curM2;
+  ys.innerHTML='';
+  for(let y=s.yrStart;y<=s.yrEnd+1;y++) ys.innerHTML+=`<option value="${y}">${y}</option>`;
+  ys.value=curY;
+}
+function renderCal(){
+  curM2=+document.getElementById('msel').value;
+  curY=+document.getElementById('ysel').value;
+  const g=document.getElementById('cg');
+  g.innerHTML=DN.map(d=>`<div class="ch">${d}</div>`).join('');
+  const gy=curY-543,fd=new Date(gy,curM2,1).getDay(),dm=new Date(gy,curM2+1,0).getDate();
+  const nowG=new Date(),td=nowG.getDate(),tm=nowG.getMonth(),ty=nowG.getFullYear();
+  for(let i=0;i<fd;i++) g.innerHTML+=`<div class="cd empty"></div>`;
+  for(let d=1;d<=dm;d++){
+    const ds=`${curY}-${String(curM2+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const evs=S.events.filter(e=>e.date===ds);
+    const isToday=(d===td&&curM2===tm&&gy===ty);
+    let html=`<div class="dn">${d}</div>`;
+    evs.slice(0,3).forEach(ev=>{
+      const lb=ev.type==='fertilize'?`🧪 ${ev.detail.slice(0,11)}`:ev.detail.slice(0,13);
+      html+=`<span class="chip ${TC[ev.type]}">${lb}</span>`;
+    });
+    if(evs.length>3) html+=`<span style="font-size:.58rem;color:#888;">+${evs.length-3}</span>`;
+    g.innerHTML+=`<div class="cd${isToday?' today':''}" onclick="showDay('${ds}')">${html}</div>`;
+  }
+}
+function prevM(){ curM2--; if(curM2<0){curM2=11;curY--;} document.getElementById('msel').value=curM2; document.getElementById('ysel').value=curY; renderCal(); }
+function nextM(){ curM2++; if(curM2>11){curM2=0;curY++;} document.getElementById('msel').value=curM2; document.getElementById('ysel').value=curY; renderCal(); }
+
+function showDay(ds){
+  const evs=S.events.filter(e=>e.date===ds);
+  const logs=S.logs.filter(l=>l.date===ds);
+  const [y,m,d]=ds.split('-');
+  document.getElementById('day-title').textContent=`${parseInt(d)} ${MN[parseInt(m)-1]} ${y}`;
+  let html='';
+  if(evs.length){
+    html+='<strong style="font-size:.86rem;color:var(--gd);">📋 งานที่มี:</strong><div style="margin-top:7px;">';
+    evs.forEach(ev=>{
+      html+=`<div style="display:flex;align-items:flex-start;gap:6px;margin:4px 0;padding:6px;background:#f8f8f8;border-radius:7px;">
+        <span class="tag tg" style="flex-shrink:0;">${TL[ev.type]}</span>
+        <span style="font-size:.84rem;flex:1;">${ev.detail}</span>
+        <button class="btn bd" style="padding:2px 7px;font-size:.7rem;" onclick="delEv('${ds}','${ev.detail.replace(/'/g,"\\'").replace(/"/g,"&quot;")}')">ลบ</button>
+      </div>`;
+    });
+    html+='</div>';
+  }
+  if(logs.length){
+    html+='<hr style="margin:10px 0;"><strong style="font-size:.86rem;">📝 บันทึก:</strong>';
+    logs.forEach(l=>{
+      html+=`<div style="font-size:.82rem;margin-top:6px;padding:8px;background:#f5faf5;border-radius:7px;">
+        ${l.wx} — <small style="color:#888;">${l.note||''}</small>
+        ${l.workers?l.workers.map(w=>`<div style="margin-top:3px;"><strong>${w.name}:</strong> ${w.tasks.filter(t=>t.done).map(t=>t.label).join(', ')||'ไม่มีงาน'}</div>`).join(''):''}
+      </div>`;
+    });
+  }
+  if(!evs.length&&!logs.length) html='<p style="color:#999;font-size:.87rem;">ไม่มีงานสำหรับวันนี้</p>';
+  html+=`<div style="margin-top:12px;"><button class="btn bp" onclick="openAddEvDate('${ds}')">+ เพิ่มงานวันนี้</button></div>`;
+  document.getElementById('day-body').innerHTML=html;
+  openM('mod-day');
+}
+
+function delEv(date,detail){
+  S.events=S.events.filter(e=>!(e.date===date&&e.detail===detail));
+  save(); renderCal(); closeM('mod-day');
+}
+
+// Add event
+function updateEvForm(){
+  const t=document.getElementById('ev-type').value;
+  document.getElementById('ev-fert-row').style.display=t==='fertilize'?'':'none';
+  document.getElementById('ev-feed-row').style.display=t==='feed'?'':'none';
+  document.getElementById('ev-fert-cust').style.display='none';
+}
+document.getElementById('ev-fert').addEventListener('change',function(){
+  document.getElementById('ev-fert-cust').style.display=this.value==='c'?'':'none';
+});
+function openAddEv(){
+  document.getElementById('ev-date').value='';
+  document.getElementById('ev-detail').value='';
+  updateEvForm(); openM('mod-ev');
+}
+function openAddEvDate(ds){
+  closeM('mod-day');
+  const [y,m,d]=ds.split('-');
+  document.getElementById('ev-date').value=`${+y-543}-${m}-${d}`;
+  document.getElementById('ev-detail').value='';
+  updateEvForm(); openM('mod-ev');
+}
+function saveEv(){
+  const rd=document.getElementById('ev-date').value;
+  if(!rd){alert('กรุณาเลือกวันที่');return;}
+  const [gy,gm,gd]=rd.split('-');
+  const ds=`${+gy+543}-${gm}-${gd}`;
+  const t=document.getElementById('ev-type').value;
+  let detail=document.getElementById('ev-detail').value||TL[t];
+  if(t==='fertilize'){
+    const fv=document.getElementById('ev-fert').value;
+    const fc=document.getElementById('ev-fert-txt').value;
+    detail=`ใส่ปุ๋ย ${fv==='c'?fc:fv}${detail&&detail!==TL[t]?' – '+detail:''}`;
+  }
+  if(t==='feed') detail=`ให้อาหาร: ${document.getElementById('ev-feed').value}${detail&&detail!==TL[t]?' – '+detail:''}`;
+  if(t==='water'&&!document.getElementById('ev-detail').value) detail='รดน้ำแปลงผัก/ถั่ว';
+  S.events.push({date:ds,type:t,detail});
+  save(); renderCal(); closeM('mod-ev');
+}
+
+function genCare(){
+  if(!confirm(`สร้างงานดูแล (รดน้ำ/ให้อาหาร/ใส่ปุ๋ย) อัตโนมัติสำหรับ ${MN[curM2]} ${curY}?`)) return;
+  const gy=curY-543,dm=new Date(gy,curM2+1,0).getDate();
+  for(let d=1;d<=dm;d++){
+    const dt=new Date(gy,curM2,d),dow=dt.getDay();
+    const ds=`${curY}-${String(curM2+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const has=type=>S.events.some(e=>e.date===ds&&e.type===type);
+    if((dow===1||dow===4)&&!has('water')) S.events.push({date:ds,type:'water',detail:'รดน้ำแปลงถั่ว+ผัก (เช้า-เย็น)'});
+    if(dow>=1&&dow<=6&&!has('feed')) S.events.push({date:ds,type:'feed',detail:`ให้อาหารไก่ (${S.settings.chk.n} ตัว) + ให้อาหารปลา (${S.settings.fish.n} ตัว)`});
+    const wk=Math.ceil(d/7);
+    if(dow===1&&(wk===1||wk===3)&&!has('fertilize')){
+      const f=wk===1?S.settings.bean.fert||'46-0-0':S.settings.veg.fert||'20-20-20';
+      S.events.push({date:ds,type:'fertilize',detail:`ใส่ปุ๋ย ${f.split(',')[0]}`});
+    }
+  }
+  save(); renderCal();
+  alert(`✅ สร้างงานดูแลสำหรับ ${MN[curM2]} ${curY} เรียบร้อย!`);
+}
+
+// ============================================================
+// FINANCE MODAL
+// ============================================================
+function openFinMod(){
+  document.getElementById('fn-date').value='';
+  document.getElementById('fn-desc').value='';
+  document.getElementById('fn-amt').value='';
+  openM('mod-fin');
+}
+function saveFin(){
+  const rd=document.getElementById('fn-date').value;
+  if(!rd){alert('กรุณาเลือกวันที่');return;}
+  const [gy,gm,gd]=rd.split('-');
+  const t=document.getElementById('fn-type').value;
+  const amt=parseFloat(document.getElementById('fn-amt').value)||0;
+  S.finance.push({date:`${+gy+543}-${gm}-${gd}`,desc:document.getElementById('fn-desc').value||'-',type:t,amount:amt,cat:document.getElementById('fn-cat').value});
+  save(); renderFinance(); closeM('mod-fin');
+}
+
+// ============================================================
+// WORKERS & DAILY LOG
+// ============================================================
+const DEFAULT_TASKS=[
+  {id:'t1',label:'รดน้ำแปลงผัก/ถั่ว (เช้า)'},
+  {id:'t2',label:'ให้อาหารไก่ + ตรวจสุขภาพ'},
+  {id:'t3',label:'ให้อาหารปลา + ตรวจน้ำ'},
+  {id:'t4',label:'ตรวจแมลง/โรคพืช'},
+  {id:'t5',label:'เก็บเกี่ยว/คัดแยกผลผลิต'},
+  {id:'t6',label:'ทำความสะอาดโรงเรือน/บ่อ'},
+  {id:'t7',label:'รดน้ำ (เย็น)'},
+  {id:'t8',label:'บันทึกข้อมูล/ชั่งน้ำหนัก'},
+  {id:'t9',label:'ใส่ปุ๋ย/ยาตามแผน'},
+  {id:'t10',label:'งานอื่นๆ (ระบุในหมายเหตุ)'},
+];
+
+function addWorker(){
+  const n=document.getElementById('worker-name').value.trim();
+  if(!n){alert('กรุณาระบุชื่อคนงาน');return;}
+  if(S.workers.some(w=>w.name===n)){alert('ชื่อนี้มีอยู่แล้ว');return;}
+  S.workers.push({id:'w'+Date.now(),name:n});
+  document.getElementById('worker-name').value='';
+  save(); renderWorkerList(); renderWorkerForm();
+}
+function removeWorker(id){
+  if(!confirm('ลบคนงานนี้?')) return;
+  S.workers=S.workers.filter(w=>w.id!==id);
+  save(); renderWorkerList(); renderWorkerForm();
+}
+function renderWorkerList(){
+  const el=document.getElementById('worker-list');
+  if(!S.workers.length){el.innerHTML='<p style="color:#999;font-size:.85rem;">ยังไม่มีคนงาน</p>';return;}
+  el.innerHTML=S.workers.map(w=>`
+    <div class="worker-card" style="display:flex;align-items:center;justify-content:space-between;">
+      <span>👷 <strong>${w.name}</strong></span>
+      <button class="btn bd" style="padding:3px 9px;font-size:.75rem;" onclick="removeWorker('${w.id}')">ลบ</button>
+    </div>`).join('');
+}
+function renderWorkerForm(){
+  const el=document.getElementById('worker-tasks-form');
+  if(!S.workers.length){el.innerHTML='<p style="color:#aaa;font-size:.83rem;">เพิ่มคนงานก่อนเพื่อบันทึกงาน</p>';return;}
+  el.innerHTML=S.workers.map(w=>`
+    <div class="worker-card" style="margin-top:10px;">
+      <h4>👷 ${w.name} <span style="font-size:.74rem;color:#aaa;font-weight:400;">เลือกงานที่ทำ</span></h4>
+      <div id="tasks-${w.id}">
+        ${DEFAULT_TASKS.map(t=>`
+          <div class="task-check">
+            <input type="checkbox" id="ck-${w.id}-${t.id}" value="${t.id}">
+            <label for="ck-${w.id}-${t.id}" style="cursor:pointer;">${t.label}</label>
+          </div>`).join('')}
+        <div class="fg" style="margin-top:6px;margin-bottom:0;">
+          <label>หมายเหตุสำหรับ ${w.name}</label>
+          <input type="text" id="note-${w.id}" placeholder="งานพิเศษ / ปัญหาที่พบ...">
+        </div>
+      </div>
+    </div>`).join('');
+}
+function clearLogForm(){
+  document.getElementById('log-date').value='';
+  document.getElementById('log-note').value='';
+  S.workers.forEach(w=>{
+    DEFAULT_TASKS.forEach(t=>{ const el=document.getElementById(`ck-${w.id}-${t.id}`); if(el) el.checked=false; });
+    const ni=document.getElementById(`note-${w.id}`); if(ni) ni.value='';
+  });
+}
+function saveLog(){
+  const rd=document.getElementById('log-date').value;
+  if(!rd){alert('กรุณาเลือกวันที่');return;}
+  const [gy,gm,gd]=rd.split('-');
+  const ds=`${+gy+543}-${gm}-${gd}`;
+  const workerData=S.workers.map(w=>({
+    id:w.id,name:w.name,
+    tasks:DEFAULT_TASKS.map(t=>({id:t.id,label:t.label,done:document.getElementById(`ck-${w.id}-${t.id}`)?.checked||false})),
+    note:document.getElementById(`note-${w.id}`)?.value||''
+  }));
+  const existing=S.logs.findIndex(l=>l.date===ds);
+  const entry={date:ds,wx:document.getElementById('log-wx').value,note:document.getElementById('log-note').value,workers:workerData};
+  if(existing>=0) S.logs[existing]=entry; else S.logs.push(entry);
+  save(); renderLogs(); clearLogForm();
+  alert(`✅ บันทึกวัน ${parseInt(gd)} ${MN[parseInt(gm)-1]} ${+gy+543} เรียบร้อย`);
+}
+
+function renderLogs(){
+  const el=document.getElementById('log-history');
+  const fm=document.getElementById('log-filter-month')?.value||'';
+  const fw=(document.getElementById('log-filter-worker')?.value||'').toLowerCase();
+  let logs=[...S.logs].sort((a,b)=>b.date.localeCompare(a.date));
+  if(fm){
+    const [fy,fmo]=fm.split('-');
+    const thY=+fy+543;
+    logs=logs.filter(l=>{ const [ly,lm]=l.date.split('-'); return +ly===thY&&lm===fmo; });
+  }
+  if(fw) logs=logs.filter(l=>l.workers&&l.workers.some(w=>w.name.toLowerCase().includes(fw)));
+  if(!logs.length){el.innerHTML='<p style="color:#999;font-size:.87rem;">ไม่พบบันทึก</p>';return;}
+  el.innerHTML=logs.map(l=>`
+    <div class="log-summary">
+      <div class="log-date">${l.date} — ${l.wx}${l.note?' | '+l.note:''}</div>
+      ${l.workers?l.workers.map(w=>{
+        const done=w.tasks.filter(t=>t.done);
+        const pct=done.length?Math.round(done.length/DEFAULT_TASKS.length*100):0;
+        return `<div class="log-worker">
+          <strong>${w.name}</strong>: <span class="tag ${pct>=80?'tg':pct>=50?'ty':'to'}">${pct}%</span>
+          ${done.map(t=>`<span class="tag tc2">${t.label}</span>`).join('')}
+          ${w.note?`<div style="font-size:.76rem;color:#888;margin-top:2px;">📝 ${w.note}</div>`:''}
+        </div>`;
+      }).join(''):''}
+    </div>`).join('');
+}
+
+// ============================================================
+// MODAL UTILS
+// ============================================================
+function openM(id){document.getElementById(id).classList.add('open');}
+function closeM(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.mo').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('open');}));
+
+// ============================================================
+// TABS
+// ============================================================
+function ST(name,btn){
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(e=>e.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+  if(name==='overview') renderOverview();
+  if(name==='settings'){loadSettingForm();}
+  if(name==='calendar'){initCalSels();renderCal();}
+  if(name==='finance') renderFinance();
+  if(name==='crops') renderCrops();
+  if(name==='record'){renderWorkerList();renderWorkerForm();renderLogs();}
+}
+
+// ============================================================
+// RENDER ALL (called after settings change)
+// ============================================================
+function renderAll(){
+  renderOverview();
+  renderFinance();
+  renderCrops();
+  updateHeaderSub();
+}
+
+function updateHeaderSub(){
+  const s=S.settings;
+  document.getElementById('hdr-sub').textContent=`ทุนเริ่มต้น ${fmt(s.capital)} บาท | ${MN[s.mStart]} ${s.yrStart} – ${MN[s.mStart]} ${s.yrEnd}`;
+}
+
+// ============================================================
+// INIT
+// ============================================================
+updateHeaderSub();
+renderOverview();
+renderFinance();
+renderWorkerList();
+renderWorkerForm();
+</script>
+</body>
+</html>
